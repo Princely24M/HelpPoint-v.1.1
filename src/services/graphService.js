@@ -273,9 +273,9 @@ async function sendEmail(accessToken, {
 async function sendTestEmail(accessToken, recipient) {
     return sendEmail(accessToken, {
         recipient,
-        subject: "Ticket Management System - Email Test",
+        subject: "HelpPoint - Email Test",
         body:
-            "Hello,\n\nThis is a test confirmation email from the Ticket Management System.\n\nYour Microsoft Graph email integration is working successfully.",
+            "Hello,\n\nThis is a test confirmation email from HelpPoint.\n\nYour Microsoft Graph email integration is working successfully.",
         bodyType: "Text"
     });
 }

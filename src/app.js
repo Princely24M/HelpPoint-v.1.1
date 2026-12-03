@@ -64,7 +64,7 @@ app.use(
 app.get("/api/health", (req, res) => {
     res.json({
         success: true,
-        message: "Ticket Management Outlook Test API is running",
+        message: "HelpPoint API is running",
         timestamp: new Date().toISOString()
     });
 });
@@ -161,15 +161,15 @@ if (process.env.NODE_ENV !== "production") {
 
             const result = await sendEmail(accessToken, {
                 recipient,
-                subject: "Ticket Management System - Notification Test",
+                subject: "HelpPoint - Notification Test",
                 body: `
                     <div style="font-family: Arial, sans-serif; max-width: 600px;">
-                        <h2>Ticket Management System</h2>
+                        <h2>HelpPoint</h2>
 
                         <p>Hello,</p>
 
                         <p>
-                            This is a test email from the Ticket Management System.
+                            This is a test email from HelpPoint.
                         </p>
 
                         <p>

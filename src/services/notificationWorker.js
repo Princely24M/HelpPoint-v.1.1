@@ -149,7 +149,7 @@ function buildTicketCreatedEmail(payload) {
             line-height: 1.6;
         ">
             <h2 style="color: #17365D;">
-                Ticket Management System
+                HelpPoint
             </h2>
 
             <p>Hello ${safeName},</p>

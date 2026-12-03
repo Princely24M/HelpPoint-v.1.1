@@ -4,15 +4,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#101828">
+    <meta name="theme-color" content="#153B50">
 
-    <title>Admin Dashboard | Ticket Management System</title>
+    <title>Admin Dashboard | HelpPoint</title>
+    <link rel="icon" href="/helppoint-logo.svg" type="image/svg+xml">
 
     <link rel="stylesheet" href="/css/dashboard.css">
+    <script src="/js/tableSorting.js" defer></script>
     <script src="/js/admin.js" defer></script>
 </head>
 
-<body>
+<body class="admin-interface">
 
     <div class="dashboard-layout">
 
@@ -20,11 +22,8 @@
         <aside class="sidebar">
 
             <div class="sidebar-brand">
-                <div class="brand-icon">T</div>
-                <div>
-                    <h2>Ticket Management</h2>
-                    <span>Administration</span>
-                </div>
+                <img class="brand-logo" src="/helppoint-logo-white.png" alt="HelpPoint — One place for every support request">
+                <span>Administration</span>
             </div>
 
             <div class="sidebar-section">
@@ -33,17 +32,29 @@
                 <nav class="sidebar-nav">
 
                     <a href="#overview" class="nav-link active" data-section="overview">
-                        <span class="nav-icon">&#9633;</span>
+                        <svg class="nav-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+                            <rect x="3" y="3" width="5" height="5" rx="1"></rect>
+                            <rect x="12" y="3" width="5" height="5" rx="1"></rect>
+                            <rect x="3" y="12" width="5" height="5" rx="1"></rect>
+                            <rect x="12" y="12" width="5" height="5" rx="1"></rect>
+                        </svg>
                         Overview
                     </a>
 
                     <a href="#staff" class="nav-link" data-section="staff">
-                        <span class="nav-icon">&#128101;</span>
+                        <svg class="nav-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+                            <circle cx="7" cy="7" r="3"></circle>
+                            <path d="M2.5 17v-1.2A4.8 4.8 0 0 1 7.3 11h0a4.8 4.8 0 0 1 4.8 4.8V17"></path>
+                            <path d="M13 4.4a3 3 0 0 1 0 5.2M14 11.5a4.5 4.5 0 0 1 3.5 4.4V17"></path>
+                        </svg>
                         Staff Management
                     </a>
 
                     <a href="#tickets" class="nav-link" data-section="tickets">
-                        <span class="nav-icon">&#128203;</span>
+                        <svg class="nav-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+                            <path d="M5 2.5h7l3 3V17a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1z"></path>
+                            <path d="M12 2.5v3h3M7 9h6M7 12h6M7 15h4"></path>
+                        </svg>
                         Ticket Management
                     </a>
 
@@ -62,7 +73,6 @@
                 </div>
 
                 <button type="button" class="logout-button" id="logout-button">
-                    <span>&#10140;</span>
                     Sign out
                 </button>
 
@@ -122,7 +132,6 @@
                         <article class="overview-card">
                             <div class="overview-card-top">
                                 <span>Total staff</span>
-                                <span class="overview-icon">&#128101;</span>
                             </div>
 
                             <strong id="total-staff">0</strong>
@@ -132,7 +141,6 @@
                         <article class="overview-card">
                             <div class="overview-card-top">
                                 <span>Active staff</span>
-                                <span class="overview-icon active-icon">&#10003;</span>
                             </div>
 
                             <strong id="active-staff">0</strong>
@@ -142,7 +150,6 @@
                         <article class="overview-card">
                             <div class="overview-card-top">
                                 <span>Administrators</span>
-                                <span class="overview-icon admin-icon">&#128274;</span>
                             </div>
 
                             <strong id="admin-count">0</strong>
@@ -152,7 +159,6 @@
                         <article class="overview-card">
                             <div class="overview-card-top">
                                 <span>Support staff</span>
-                                <span class="overview-icon support-icon">&#128172;</span>
                             </div>
 
                             <strong id="support-count">0</strong>
@@ -219,18 +225,18 @@
                             type="button"
                             class="secondary-button"
                             id="admin-refresh-tickets">
-                            &#8635; Refresh tickets
+                            Refresh tickets
                         </button>
                     </div>
 
 
-                    <div class="panel">
+                    <div class="admin-ticket-workspace">
+
+                    <div class="panel admin-ticket-list-panel">
 
                         <div class="staff-toolbar">
 
                             <div class="search-wrapper">
-                                <span>&#128269;</span>
-
                                 <input
                                     type="search"
                                     id="admin-ticket-search"
@@ -300,13 +306,14 @@
 
                     </div>
 
-
                     <!-- Selected ticket details -->
-                    <div class="panel" id="admin-ticket-details">
+                    <div class="panel admin-ticket-preview-panel" id="admin-ticket-details">
 
                         <div class="empty-state">
                             Select a ticket to view its details.
                         </div>
+
+                    </div>
 
                     </div>
 
@@ -336,8 +343,6 @@
                         <div class="staff-toolbar">
 
                             <div class="search-wrapper">
-                                <span>&#128269;</span>
-
                                 <input
                                     type="search"
                                     id="staff-search"
@@ -361,7 +366,7 @@
                                 type="button"
                                 class="secondary-button"
                                 id="refresh-staff">
-                                &#8635; Refresh
+                                Refresh
                             </button>
 
                         </div>
@@ -529,8 +534,6 @@
     <div class="modal-overlay hidden" id="confirmation-modal">
 
         <div class="modal-card confirmation-card">
-
-            <div class="confirmation-icon">&#9888;</div>
 
             <h2 id="confirmation-title">Confirm action</h2>
 

@@ -1,507 +1,465 @@
-
-/* ========================================
-   1. Global styles
-======================================== */
-
-:root {
-    --primary: #173b63;
-    --primary-dark: #102b49;
-    --accent: #2878c8;
-    --background: #f5f7fa;
-    --surface: #ffffff;
-    --text: #1c2938;
-    --muted: #718096;
-    --border: #e5eaf0;
-    --success: #16865b;
-    --warning: #b7791f;
-    --danger: #c53030;
-    --radius: 14px;
-    --shadow: 0 8px 30px rgba(20, 42, 68, 0.06);
-}
-
 * {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
+}
+
+:root {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: #1c2b33;
+    background: #f5f7f9;
+    --hp-primary: #153b50;
+    --hp-primary-dark: #0f2c3c;
+    --hp-border: #e2e8ec;
+    --hp-muted: #62737d;
+    --hp-blue: #2878c8;
 }
 
 body {
-    font-family: Inter, -apple-system, BlinkMacSystemFont,
-        "Segoe UI", sans-serif;
-    background: var(--background);
-    color: var(--text);
-    line-height: 1.6;
     min-height: 100vh;
+    background: #f5f7f9;
+    color: #1c2b33;
+    font-size: 14px;
+    line-height: 1.55;
 }
 
 .hidden {
     display: none !important;
 }
 
-/* ========================================
-   2. Header
-======================================== */
-
 .site-header {
-    background: var(--primary-dark);
-    color: white;
-    padding: 17px 24px;
+    min-height: 72px;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #284b5c;
+    background: var(--hp-primary-dark);
 }
 
 .header-container {
-    max-width: 1080px;
-    margin: auto;
+    width: min(100% - 40px, 1080px);
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
+    margin: 0 auto;
 }
 
 .brand {
     display: flex;
     align-items: center;
-    gap: 11px;
-    color: white;
-    text-decoration: none;
-    font-weight: 650;
-    font-size: 16px;
+    width: 176px;
+    height: 66px;
+    overflow: hidden;
 }
 
-.brand-icon {
-    width: 35px;
-    height: 35px;
-    display: grid;
-    place-items: center;
-    background: white;
-    color: var(--primary);
-    border-radius: 10px;
-    font-weight: 800;
+.brand-logo {
+    display: block;
+    width: 100%;
+    height: auto;
 }
 
 .header-label {
-    font-size: 13px;
-    color: #d5dfeb;
+    color: #c3d2d9;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .09em;
+    text-transform: uppercase;
 }
 
-/* ========================================
-   3. Main layout
-======================================== */
-
 .page-container {
-    width: min(100% - 40px, 850px);
-    margin: 55px auto 70px;
+    width: min(100% - 40px, 860px);
+    margin: 48px auto 62px;
 }
 
 .page-intro {
-    margin-bottom: 30px;
+    margin-bottom: 24px;
 }
 
 .eyebrow,
 .section-label {
-    font-size: 11px;
-    font-weight: 750;
-    letter-spacing: 1.3px;
-    color: var(--accent);
-    margin-bottom: 8px;
+    margin-bottom: 7px;
+    color: #527384;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .13em;
 }
 
 .page-intro h1 {
-    font-size: clamp(27px, 5vw, 36px);
-    font-weight: 750;
-    letter-spacing: -1px;
-    margin-bottom: 8px;
+    margin-bottom: 7px;
+    color: #1c2b33;
+    font-size: clamp(24px, 5vw, 28px);
+    font-weight: 650;
+    line-height: 1.2;
+    letter-spacing: -.035em;
 }
 
 .intro-description {
-    color: var(--muted);
-    font-size: 15px;
+    color: var(--hp-muted);
+    font-size: 14px;
 }
 
-/* ========================================
-   4. Ticket card
-======================================== */
+.ticket-card,
+.state-card,
+.update-card,
+.support-notice,
+.empty-updates {
+    border: 1px solid var(--hp-border);
+    background: #fff;
+}
 
 .ticket-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    padding: 30px;
+    padding: 24px;
+    border-radius: 8px;
 }
 
 .ticket-top {
     display: flex;
+    align-items: flex-start;
     justify-content: space-between;
-    align-items: center;
-    gap: 20px;
+    gap: 18px;
 }
 
 .ticket-top h2 {
-    font-size: 21px;
-    font-weight: 750;
-    letter-spacing: 0.2px;
+    color: var(--hp-primary);
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -.02em;
 }
 
 .ticket-divider {
     height: 1px;
-    background: var(--border);
-    margin: 24px 0;
+    margin: 20px 0;
+    background: var(--hp-border);
 }
 
 .ticket-details {
     display: flex;
     flex-direction: column;
-    gap: 24px;
-}
-
-.detail-item {
-    min-width: 0;
-}
-
-.detail-label {
-    display: block;
-    font-size: 12px;
-    color: var(--muted);
-    margin-bottom: 5px;
-    font-weight: 600;
-}
-
-.detail-item p {
-    font-size: 14px;
-    font-weight: 550;
-    overflow-wrap: anywhere;
+    gap: 20px;
 }
 
 .detail-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 22px;
+    gap: 16px;
+    padding: 16px 0;
+    border-top: 1px solid #edf1f3;
+    border-bottom: 1px solid #edf1f3;
+}
+
+.detail-label {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--hp-muted);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.detail-item p {
+    color: #304954;
+    font-size: 14px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
 }
 
 .description-item p {
-    color: #536273;
+    color: #475b65;
     font-weight: 400;
+    line-height: 1.7;
     white-space: pre-wrap;
 }
-
-/* ========================================
-   5. Status badges
-======================================== */
 
 .status-badge {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    padding: 6px 13px;
-    border-radius: 30px;
+    gap: 6px;
+    padding: 4px 9px;
+    border: 1px solid transparent;
+    border-radius: 9999px;
     font-size: 12px;
-    font-weight: 700;
-    background: #edf2f7;
-    color: #526273;
+    font-weight: 500;
     white-space: nowrap;
 }
 
+.status-badge::before {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: currentColor;
+    content: "";
+}
+
 .status-open {
-    background: #e8f1ff;
-    color: #2463a5;
+    background: #eaf3f8;
+    color: #225d7a;
 }
 
 .status-in-progress {
-    background: #fff4db;
-    color: #946200;
+    background: #edf4fa;
+    color: #356587;
 }
 
 .status-pending {
-    background: #f1eaff;
-    color: #7045a5;
+    background: #faf3e9;
+    color: #8d5c17;
 }
 
 .status-resolved,
 .status-closed {
-    background: #e5f6ed;
-    color: #14754e;
+    background: #edf7f1;
+    color: #246746;
 }
 
-/* ========================================
-   6. Updates section
-======================================== */
-
 .updates-section {
-    margin-top: 45px;
+    margin-top: 32px;
 }
 
 .section-heading {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 25px;
+    gap: 12px;
+    margin-bottom: 17px;
 }
 
 .section-heading h2 {
-    font-size: 23px;
-    letter-spacing: -0.5px;
+    color: #1c2b33;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -.02em;
 }
 
 .update-count {
-    color: var(--muted);
-    font-size: 12px;
-    font-weight: 600;
+    color: var(--hp-muted);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
 }
 
 .updates-list {
     display: flex;
     flex-direction: column;
-    gap: 0;
 }
 
 .update-item {
-    display: grid;
-    grid-template-columns: 22px 1fr;
-    gap: 15px;
     position: relative;
-    padding-bottom: 28px;
+    display: grid;
+    grid-template-columns: 18px minmax(0, 1fr);
+    gap: 12px;
+    padding-bottom: 15px;
 }
 
 .update-marker {
-    width: 12px;
-    height: 12px;
-    background: var(--accent);
-    border: 3px solid #dcecff;
-    border-radius: 50%;
-    margin: 5px auto 0;
     position: relative;
     z-index: 1;
+    width: 9px;
+    height: 9px;
+    margin: 8px auto 0;
+    border: 2px solid #f5f7f9;
+    border-radius: 50%;
+    background: var(--hp-blue);
+    box-shadow: 0 0 0 1px #b8d1df;
 }
 
 .update-item:not(:last-child)::before {
-    content: "";
     position: absolute;
-    left: 10px;
-    top: 18px;
-    bottom: 0;
-    width: 2px;
-    background: #dce5ef;
+    top: 17px;
+    bottom: -1px;
+    left: 8px;
+    width: 1px;
+    background: #d7e2e7;
+    content: "";
 }
 
 .update-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 18px 20px;
+    padding: 14px 16px;
+    border-radius: 8px;
+    animation: update-arrive .22s cubic-bezier(.2, .75, .25, 1) both;
 }
 
 .update-header {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    gap: 12px;
-    margin-bottom: 9px;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 7px;
 }
 
 .update-author {
+    color: #304954;
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 600;
 }
 
 .update-date {
-    font-size: 11px;
-    color: var(--muted);
+    color: var(--hp-muted);
+    font-size: 12px;
 }
 
 .update-message {
-    font-size: 13px;
-    color: #536273;
+    color: #475b65;
+    font-size: 14px;
+    line-height: 1.5;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
 }
 
-/* ========================================
-   7. Empty updates and notices
-======================================== */
-
 .empty-updates {
-    background: var(--surface);
-    border: 1px dashed #cbd5e0;
-    border-radius: 12px;
-    padding: 30px;
+    padding: 23px;
+    border-radius: 8px;
     text-align: center;
 }
 
 .empty-updates p {
-    font-weight: 650;
-    margin-bottom: 5px;
+    margin-bottom: 3px;
+    color: #304954;
+    font-size: 14px;
+    font-weight: 600;
 }
 
 .empty-updates span {
-    color: var(--muted);
-    font-size: 12px;
+    color: var(--hp-muted);
+    font-size: 13px;
 }
 
 .support-notice {
     display: flex;
     align-items: flex-start;
-    gap: 15px;
-    background: #edf5fc;
-    border: 1px solid #d8e8f7;
-    border-radius: 12px;
-    padding: 20px;
-    margin-top: 35px;
+    gap: 12px;
+    margin-top: 24px;
+    padding: 16px;
+    border-radius: 8px;
+    background: #eef4f6;
 }
 
 .notice-icon {
-    width: 25px;
-    height: 25px;
-    flex-shrink: 0;
-    border-radius: 50%;
+    width: 22px;
+    height: 22px;
     display: grid;
     place-items: center;
-    background: #d6e8fa;
-    color: var(--primary);
+    flex: 0 0 auto;
+    border: 1px solid #cddce2;
+    color: var(--hp-primary);
+    font-size: 14px;
     font-weight: 750;
-    font-size: 13px;
 }
 
 .support-notice h3 {
-    font-size: 13px;
-    margin-bottom: 4px;
+    margin-bottom: 3px;
+    color: #294553;
+    font-size: 14px;
 }
 
 .support-notice p {
-    font-size: 12px;
-    color: #536273;
-}
-
-/* ========================================
-   8. Loading and error states
-======================================== */
-
-.state-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 50px 25px;
-    text-align: center;
-    box-shadow: var(--shadow);
-}
-
-.state-card h2 {
-    font-size: 19px;
-    margin: 15px 0 5px;
-}
-
-.state-card p {
-    color: var(--muted);
+    color: #62737d;
     font-size: 13px;
 }
 
-.loading-spinner {
-    width: 35px;
-    height: 35px;
-    border: 3px solid #e1eaf3;
-    border-top-color: var(--accent);
-    border-radius: 50%;
-    margin: auto;
-    animation: spin 0.8s linear infinite;
+.state-card {
+    padding: 42px 23px;
+    border-radius: 8px;
+    text-align: center;
 }
 
-@keyframes spin {
-    to {
-        transform: rotate(360deg);
-    }
+.state-card h2 {
+    margin: 13px 0 4px;
+    color: #29414d;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.state-card p {
+    color: var(--hp-muted);
+    font-size: 14px;
+}
+
+.loading-spinner {
+    width: 30px;
+    height: 30px;
+    margin: auto;
+    border: 2px solid #d9e3e7;
+    border-top-color: var(--hp-primary);
+    border-radius: 50%;
+    animation: spin .75s linear infinite;
 }
 
 .state-icon {
-    width: 40px;
-    height: 40px;
+    width: 38px;
+    height: 38px;
     display: grid;
     place-items: center;
     margin: auto;
-    border-radius: 50%;
-    font-size: 20px;
-    font-weight: 800;
+    border: 1px solid #ebd0cc;
+    color: #a63d30;
+    font-size: 17px;
+    font-weight: 750;
 }
-
-.error-icon {
-    background: #fde8e8;
-    color: var(--danger);
-}
-
-.help-text {
-    margin-top: 15px;
-}
-
-/* ========================================
-   9. Footer
-======================================== */
 
 .site-footer {
-    border-top: 1px solid var(--border);
-    padding: 25px 20px;
-    text-align: center;
-    color: var(--muted);
-    font-size: 11px;
+    width: min(100% - 40px, 1080px);
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0 auto;
+    padding: 18px 0;
+    border-top: 1px solid var(--hp-border);
+    color: var(--hp-muted);
+    font-size: 12px;
 }
 
-.site-footer p + p {
-    margin-top: 3px;
+@keyframes spin {
+    to { transform: rotate(360deg); }
 }
 
-/* ========================================
-   10. Responsive design
-======================================== */
+@keyframes update-arrive {
+    from { opacity: 0; transform: translateY(3px); }
+    to { opacity: 1; transform: translateY(0); }
+}
 
 @media (max-width: 600px) {
+    .header-container,
+    .page-container,
+    .site-footer {
+        width: min(100% - 28px, 860px);
+    }
 
     .site-header {
-        padding: 14px 18px;
+        min-height: 64px;
     }
 
     .brand {
-        font-size: 14px;
+        width: 150px;
+        height: 60px;
     }
 
     .header-label {
-        font-size: 11px;
+        font-size: 12px;
     }
 
     .page-container {
-        width: calc(100% - 30px);
-        margin-top: 35px;
-        margin-bottom: 45px;
+        margin-top: 32px;
+    }
+
+    .page-intro h1 {
+        font-size: 28px;
     }
 
     .ticket-card {
-        padding: 22px 18px;
+        padding: 19px;
     }
 
-    .ticket-top {
+    .ticket-top,
+    .update-header {
         align-items: flex-start;
         flex-direction: column;
-        gap: 12px;
     }
 
     .detail-grid {
         grid-template-columns: 1fr;
-        gap: 18px;
+        gap: 14px;
     }
 
-    .section-heading {
-        align-items: flex-start;
+    .site-footer {
         flex-direction: column;
-        gap: 8px;
-    }
-
-    .update-header {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 3px;
-    }
-
-    .update-card {
-        padding: 15px;
-    }
-
-    .support-notice {
-        padding: 16px;
+        gap: 4px;
     }
 }
 
@@ -509,8 +467,9 @@ body {
     *,
     *::before,
     *::after {
-        animation-duration: 0.01ms !important;
+        animation-duration: .01ms !important;
         animation-iteration-count: 1 !important;
         scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
     }
 }
