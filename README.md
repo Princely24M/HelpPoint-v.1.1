@@ -1,6 +1,6 @@
-# HelpPoint Support
+# HelpPoint
 
-**A Centralised Customer Support and Ticket Management System**
+**A Centralised Customer Support and Ticket Management Platform**
 
 HelpPoint Support is a web-based ticket management application designed to help organisations manage customer support requests efficiently. It provides administrators and support staff with a centralised platform to track tickets, manage assignments, communicate with customers and monitor support activities.
 
