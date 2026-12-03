@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="referrer" content="no-referrer">
+
+    <title>Track Your Ticket | Ticket Management System</title>
+
+    <link rel="stylesheet" href="/css/tracking.css">
+    <script src="/js/tracking.js" defer></script>
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="header-container">
+            <a href="#" class="brand" aria-label="Ticket Management System">
+                <span class="brand-icon">T</span>
+                <span class="brand-name">Support Desk</span>
+            </a>
+
+            <span class="header-label">Ticket Tracking</span>
+        </div>
+    </header>
+
+    <main class="page-container">
+
+        <section class="page-intro">
+            <p class="eyebrow">CUSTOMER SUPPORT</p>
+            <h1>Track your request</h1>
+            <p class="intro-description">
+                View the latest status and updates for your support request.
+            </p>
+        </section>
+
+        <!-- Loading state -->
+        <section id="loading-state" class="state-card" aria-live="polite">
+            <div class="loading-spinner" aria-hidden="true"></div>
+            <h2>Loading your ticket</h2>
+            <p>Please wait while we retrieve your ticket information.</p>
+        </section>
+
+        <!-- Error state -->
+        <section id="error-state" class="state-card hidden" role="alert">
+            <div class="state-icon error-icon" aria-hidden="true">!</div>
+            <h2>Unable to access this ticket</h2>
+            <p id="error-message">
+                This tracking link may be invalid or expired.
+            </p>
+            <p class="help-text">
+                Please contact the support team if you need assistance.
+            </p>
+        </section>
+
+        <!-- Ticket content -->
+        <div id="ticket-content" class="hidden">
+
+            <section class="ticket-card">
+
+                <div class="ticket-top">
+                    <div>
+                        <p class="section-label">TICKET REFERENCE</p>
+                        <h2 id="ticket-reference">Loading...</h2>
+                    </div>
+
+                    <span id="ticket-status" class="status-badge">
+                        Loading...
+                    </span>
+                </div>
+
+                <div class="ticket-divider"></div>
+
+                <div class="ticket-details">
+                    <div class="detail-item">
+                        <span class="detail-label">Subject</span>
+                        <p id="ticket-title">Loading...</p>
+                    </div>
+
+                    <div class="detail-grid">
+                        <div class="detail-item">
+                            <span class="detail-label">Category</span>
+                            <p id="ticket-category">Loading...</p>
+                        </div>
+
+                        <div class="detail-item">
+                            <span class="detail-label">Priority</span>
+                            <p id="ticket-priority">Loading...</p>
+                        </div>
+
+                        <div class="detail-item">
+                            <span class="detail-label">Date submitted</span>
+                            <p id="ticket-created">Loading...</p>
+                        </div>
+
+                        <div class="detail-item">
+                            <span class="detail-label">Last updated</span>
+                            <p id="ticket-updated">Loading...</p>
+                        </div>
+                    </div>
+
+                    <div class="detail-item description-item">
+                        <span class="detail-label">Description</span>
+                        <p id="ticket-description">Loading...</p>
+                    </div>
+
+                </div>
+            </section>
+
+            <section class="updates-section">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">ACTIVITY</p>
+                        <h2>Ticket updates</h2>
+                    </div>
+
+                    <span id="update-count" class="update-count">0 updates</span>
+                </div>
+
+                <div id="updates-list" class="updates-list">
+                    <!-- Public ticket updates will be inserted here -->
+                </div>
+
+                <div id="empty-updates" class="empty-updates hidden">
+                    <p>No updates have been added yet.</p>
+                    <span>We'll display new updates here when they become available.</span>
+                </div>
+
+            </section>
+
+            <section class="support-notice">
+                <div class="notice-icon" aria-hidden="true">i</div>
+                <div>
+                    <h3>Need further assistance?</h3>
+                    <p>
+                        If you have questions about your request,
+                        please reply to your original support email.
+                    </p>
+                </div>
+            </section>
+
+        </div>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>Ticket Management System</p>
+        <p>Thank you for contacting our support team.</p>
+    </footer>
+
+</body>
+</html>

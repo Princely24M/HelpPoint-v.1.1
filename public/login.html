@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101828">
+
+    <title>Staff Sign In | Ticket Management System</title>
+
+    <link rel="stylesheet" href="/css/login.css">
+    <script src="/js/login.js" defer></script>
+</head>
+
+<body>
+
+    <main class="login-container">
+
+        <section class="login-card">
+
+            <div class="brand">
+                <div class="brand-icon">T</div>
+                <span>Ticket Management System</span>
+            </div>
+
+            <div class="login-content">
+
+                <div class="welcome-icon">
+                    <span>&#8599;</span>
+                </div>
+
+                <p class="eyebrow">STAFF PORTAL</p>
+
+                <h1>Welcome back</h1>
+
+                <p class="login-description">
+                    Sign in using your registered Microsoft work account
+                    to access your staff workspace.
+                </p>
+
+                <a href="/auth/login" class="microsoft-button">
+                    <svg viewBox="0 0 23 23" aria-hidden="true">
+                        <rect x="1" y="1" width="10" height="10" fill="#f25022"/>
+                        <rect x="12" y="1" width="10" height="10" fill="#7fba00"/>
+                        <rect x="1" y="12" width="10" height="10" fill="#00a4ef"/>
+                        <rect x="12" y="12" width="10" height="10" fill="#ffb900"/>
+                    </svg>
+
+                    <span>Sign in with Microsoft</span>
+                </a>
+
+                <div
+                    id="login-message"
+                    class="login-message"
+                    role="status"
+                    aria-live="polite">
+                </div>
+
+                <div class="security-note">
+                    <span class="security-icon">&#128274;</span>
+                    <span>
+                        Secure access for authorised staff members only.
+                    </span>
+                </div>
+
+            </div>
+
+            <footer class="login-footer">
+                <span>Ticket Management System</span>
+                <span>Staff Access</span>
+            </footer>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

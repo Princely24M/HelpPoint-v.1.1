@@ -1,0 +1,19 @@
+{
+    "sqltools.connections": [
+        {
+            "mysqlOptions": {
+                "authProtocol": "default",
+                "enableSsl": "Disabled"
+            },
+            "ssh": "Disabled",
+            "previewLimit": 50,
+            "server": "172.24.4.204",
+            "port": 3306,
+            "driver": "MySQL",
+            "connectionTimeout": 30,
+            "database": "ticket_management_system",
+            "name": "TMS Remote Database",
+            "username": "tms_app"
+        }
+    ]
+}

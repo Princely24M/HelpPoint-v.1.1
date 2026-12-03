@@ -1,0 +1,296 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101828">
+    <title>Support Dashboard | Ticket Management System</title>
+
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <script src="/js/support.js" defer></script>
+</head>
+<body>
+<div class="dashboard-layout">
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon">T</div>
+            <div>
+                <h2>Ticket Management</h2>
+                <span>Support Workspace</span>
+            </div>
+        </div>
+
+        <div class="sidebar-section">
+            <p class="sidebar-label">WORKSPACE</p>
+
+            <nav class="sidebar-nav">
+                <a href="#overview" class="nav-link active" data-section="overview">
+                    <span class="nav-icon">&#9633;</span>
+                    Overview
+                </a>
+
+                <a href="#all-tickets" class="nav-link" data-section="all-tickets">
+                    <span class="nav-icon">&#128203;</span>
+                    All Tickets
+                </a>
+
+                <a href="#my-assigned-tickets" class="nav-link" data-section="my-assigned-tickets">
+                    <span class="nav-icon">&#128100;</span>
+                    My Assigned Tickets
+                </a>
+            </nav>
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-user">
+                <div class="user-avatar" id="sidebar-avatar">S</div>
+                <div class="user-details">
+                    <strong id="sidebar-name">Support Staff</strong>
+                    <span id="sidebar-role">Support</span>
+                </div>
+            </div>
+
+            <button type="button" class="logout-button" id="logout-button">
+                <span>&#10140;</span>
+                Sign out
+            </button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <p class="breadcrumb">Workspace / Support</p>
+                <h1 id="page-title">Overview</h1>
+            </div>
+
+            <div class="topbar-actions">
+                <span class="admin-badge support-top-badge">SUPPORT AGENT</span>
+            </div>
+        </header>
+
+        <div class="content-area">
+            <div id="dashboard-message"
+                 class="dashboard-message"
+                 role="status"
+                 aria-live="polite"></div>
+
+            <!-- OVERVIEW -->
+            <section id="overview-section" class="dashboard-section">
+                <div class="section-heading">
+                    <div>
+                        <h2>Welcome to your workspace</h2>
+                        <p>Monitor tickets and respond to employee support requests.</p>
+                    </div>
+
+                    <button type="button" class="primary-button" id="overview-refresh">
+                        &#8635; Refresh tickets
+                    </button>
+                </div>
+
+                <div class="overview-grid">
+                    <article class="overview-card">
+                        <div class="overview-card-top">
+                            <span>Total tickets</span>
+                            <span class="overview-icon">&#128203;</span>
+                        </div>
+                        <strong id="total-tickets">0</strong>
+                        <p>Tickets in the system</p>
+                    </article>
+
+                    <article class="overview-card">
+                        <div class="overview-card-top">
+                            <span>Open tickets</span>
+                            <span class="overview-icon active-icon">&#9679;</span>
+                        </div>
+                        <strong id="open-tickets">0</strong>
+                        <p>Waiting for attention</p>
+                    </article>
+
+                    <article class="overview-card">
+                        <div class="overview-card-top">
+                            <span>In progress</span>
+                            <span class="overview-icon admin-icon">&#8635;</span>
+                        </div>
+                        <strong id="progress-tickets">0</strong>
+                        <p>Currently being handled</p>
+                    </article>
+
+                    <article class="overview-card">
+                        <div class="overview-card-top">
+                            <span>Resolved</span>
+                            <span class="overview-icon support-icon">&#10003;</span>
+                        </div>
+                        <strong id="resolved-tickets">0</strong>
+                        <p>Successfully resolved</p>
+                    </article>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Recent tickets</h3>
+                            <p>Latest support requests received by the system.</p>
+                        </div>
+
+                        <button type="button" class="text-button" id="view-all-tickets">
+                            View all tickets
+                        </button>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Ticket</th>
+                                    <th>Requester</th>
+                                    <th>Subject</th>
+                                    <th>Priority</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="recent-tickets-body">
+                                <tr>
+                                    <td colspan="5" class="empty-state">Loading tickets...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ALL TICKETS -->
+            <section id="all-tickets-section" class="dashboard-section hidden">
+                <div class="section-heading">
+                    <div>
+                        <h2>All Tickets</h2>
+                        <p>View all support requests, including assigned and unassigned tickets.</p>
+                    </div>
+
+                    <button type="button" class="secondary-button" id="all-tickets-refresh">
+                        &#8635; Refresh
+                    </button>
+                </div>
+
+                <div class="panel">
+                    <div class="ticket-toolbar">
+                        <div class="search-wrapper ticket-search">
+                            <span>&#128269;</span>
+                            <input type="search"
+                                   id="all-ticket-search"
+                                   placeholder="Search tickets, requesters or subjects..."
+                                   aria-label="Search all tickets">
+                        </div>
+
+                        <select id="all-ticket-status-filter" aria-label="Filter all tickets by status">
+                            <option value="">All statuses</option>
+                            <option value="Open">Open</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Pending">Pending</option>
+                            <option value="Resolved">Resolved</option>
+                            <option value="Closed">Closed</option>
+                        </select>
+
+                        <select id="all-ticket-priority-filter" aria-label="Filter all tickets by priority">
+                            <option value="">All priorities</option>
+                            <option value="Low">Low</option>
+                            <option value="Normal">Normal</option>
+                            <option value="High">High</option>
+                            <option value="Urgent">Urgent</option>
+                        </select>
+                    </div>
+
+                    <div class="ticket-workspace">
+                        <div class="ticket-list-panel">
+                            <div class="ticket-list-heading">
+                                <h3>All Tickets</h3>
+                                <span id="all-ticket-count-label">0 tickets</span>
+                            </div>
+
+                            <div id="all-ticket-list" class="ticket-list">
+                                <div class="empty-state">Loading tickets...</div>
+                            </div>
+                        </div>
+
+                        <div class="ticket-detail-panel" id="all-ticket-detail-panel">
+                            <div class="ticket-placeholder">
+                                <div class="ticket-placeholder-icon">&#128203;</div>
+                                <h3>Select a ticket</h3>
+                                <p>Choose a ticket to view its details and conversation.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MY ASSIGNED TICKETS -->
+            <section id="my-assigned-tickets-section" class="dashboard-section hidden">
+                <div class="section-heading">
+                    <div>
+                        <h2>My Assigned Tickets</h2>
+                        <p>View and manage only tickets assigned to your account.</p>
+                    </div>
+
+                    <button type="button" class="secondary-button" id="my-assigned-refresh">
+                        &#8635; Refresh
+                    </button>
+                </div>
+
+                <div class="panel">
+                    <div class="ticket-toolbar">
+                        <div class="search-wrapper ticket-search">
+                            <span>&#128269;</span>
+                            <input type="search"
+                                   id="my-assigned-search"
+                                   placeholder="Search your assigned tickets..."
+                                   aria-label="Search my assigned tickets">
+                        </div>
+
+                        <select id="my-assigned-status-filter" aria-label="Filter assigned tickets by status">
+                            <option value="">All statuses</option>
+                            <option value="Open">Open</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Pending">Pending</option>
+                            <option value="Resolved">Resolved</option>
+                            <option value="Closed">Closed</option>
+                        </select>
+
+                        <select id="my-assigned-priority-filter" aria-label="Filter assigned tickets by priority">
+                            <option value="">All priorities</option>
+                            <option value="Low">Low</option>
+                            <option value="Normal">Normal</option>
+                            <option value="High">High</option>
+                            <option value="Urgent">Urgent</option>
+                        </select>
+                    </div>
+
+                    <div class="ticket-workspace">
+                        <div class="ticket-list-panel">
+                            <div class="ticket-list-heading">
+                                <h3>My Assigned Tickets</h3>
+                                <span id="my-assigned-count-label">0 tickets</span>
+                            </div>
+
+                            <div id="my-assigned-list" class="ticket-list">
+                                <div class="empty-state">Loading assigned tickets...</div>
+                            </div>
+                        </div>
+
+                        <div class="ticket-detail-panel" id="my-assigned-detail-panel">
+                            <div class="ticket-placeholder">
+                                <div class="ticket-placeholder-icon">&#128203;</div>
+                                <h3>Select a ticket</h3>
+                                <p>Choose one of your assigned tickets to view its details and conversation.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+</div>
+</body>
+</html>

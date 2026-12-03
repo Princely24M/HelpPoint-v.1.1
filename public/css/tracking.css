@@ -1,0 +1,516 @@
+
+/* ========================================
+   1. Global styles
+======================================== */
+
+:root {
+    --primary: #173b63;
+    --primary-dark: #102b49;
+    --accent: #2878c8;
+    --background: #f5f7fa;
+    --surface: #ffffff;
+    --text: #1c2938;
+    --muted: #718096;
+    --border: #e5eaf0;
+    --success: #16865b;
+    --warning: #b7791f;
+    --danger: #c53030;
+    --radius: 14px;
+    --shadow: 0 8px 30px rgba(20, 42, 68, 0.06);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Inter, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ========================================
+   2. Header
+======================================== */
+
+.site-header {
+    background: var(--primary-dark);
+    color: white;
+    padding: 17px 24px;
+}
+
+.header-container {
+    max-width: 1080px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    color: white;
+    text-decoration: none;
+    font-weight: 650;
+    font-size: 16px;
+}
+
+.brand-icon {
+    width: 35px;
+    height: 35px;
+    display: grid;
+    place-items: center;
+    background: white;
+    color: var(--primary);
+    border-radius: 10px;
+    font-weight: 800;
+}
+
+.header-label {
+    font-size: 13px;
+    color: #d5dfeb;
+}
+
+/* ========================================
+   3. Main layout
+======================================== */
+
+.page-container {
+    width: min(100% - 40px, 850px);
+    margin: 55px auto 70px;
+}
+
+.page-intro {
+    margin-bottom: 30px;
+}
+
+.eyebrow,
+.section-label {
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 1.3px;
+    color: var(--accent);
+    margin-bottom: 8px;
+}
+
+.page-intro h1 {
+    font-size: clamp(27px, 5vw, 36px);
+    font-weight: 750;
+    letter-spacing: -1px;
+    margin-bottom: 8px;
+}
+
+.intro-description {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+/* ========================================
+   4. Ticket card
+======================================== */
+
+.ticket-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 30px;
+}
+
+.ticket-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.ticket-top h2 {
+    font-size: 21px;
+    font-weight: 750;
+    letter-spacing: 0.2px;
+}
+
+.ticket-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 24px 0;
+}
+
+.ticket-details {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.detail-item {
+    min-width: 0;
+}
+
+.detail-label {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+.detail-item p {
+    font-size: 14px;
+    font-weight: 550;
+    overflow-wrap: anywhere;
+}
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.description-item p {
+    color: #536273;
+    font-weight: 400;
+    white-space: pre-wrap;
+}
+
+/* ========================================
+   5. Status badges
+======================================== */
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 13px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    background: #edf2f7;
+    color: #526273;
+    white-space: nowrap;
+}
+
+.status-open {
+    background: #e8f1ff;
+    color: #2463a5;
+}
+
+.status-in-progress {
+    background: #fff4db;
+    color: #946200;
+}
+
+.status-pending {
+    background: #f1eaff;
+    color: #7045a5;
+}
+
+.status-resolved,
+.status-closed {
+    background: #e5f6ed;
+    color: #14754e;
+}
+
+/* ========================================
+   6. Updates section
+======================================== */
+
+.updates-section {
+    margin-top: 45px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    font-size: 23px;
+    letter-spacing: -0.5px;
+}
+
+.update-count {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.updates-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.update-item {
+    display: grid;
+    grid-template-columns: 22px 1fr;
+    gap: 15px;
+    position: relative;
+    padding-bottom: 28px;
+}
+
+.update-marker {
+    width: 12px;
+    height: 12px;
+    background: var(--accent);
+    border: 3px solid #dcecff;
+    border-radius: 50%;
+    margin: 5px auto 0;
+    position: relative;
+    z-index: 1;
+}
+
+.update-item:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    left: 10px;
+    top: 18px;
+    bottom: 0;
+    width: 2px;
+    background: #dce5ef;
+}
+
+.update-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+}
+
+.update-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 9px;
+}
+
+.update-author {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.update-date {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.update-message {
+    font-size: 13px;
+    color: #536273;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* ========================================
+   7. Empty updates and notices
+======================================== */
+
+.empty-updates {
+    background: var(--surface);
+    border: 1px dashed #cbd5e0;
+    border-radius: 12px;
+    padding: 30px;
+    text-align: center;
+}
+
+.empty-updates p {
+    font-weight: 650;
+    margin-bottom: 5px;
+}
+
+.empty-updates span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.support-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    background: #edf5fc;
+    border: 1px solid #d8e8f7;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 35px;
+}
+
+.notice-icon {
+    width: 25px;
+    height: 25px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #d6e8fa;
+    color: var(--primary);
+    font-weight: 750;
+    font-size: 13px;
+}
+
+.support-notice h3 {
+    font-size: 13px;
+    margin-bottom: 4px;
+}
+
+.support-notice p {
+    font-size: 12px;
+    color: #536273;
+}
+
+/* ========================================
+   8. Loading and error states
+======================================== */
+
+.state-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 50px 25px;
+    text-align: center;
+    box-shadow: var(--shadow);
+}
+
+.state-card h2 {
+    font-size: 19px;
+    margin: 15px 0 5px;
+}
+
+.state-card p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.loading-spinner {
+    width: 35px;
+    height: 35px;
+    border: 3px solid #e1eaf3;
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    margin: auto;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.state-icon {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    margin: auto;
+    border-radius: 50%;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.error-icon {
+    background: #fde8e8;
+    color: var(--danger);
+}
+
+.help-text {
+    margin-top: 15px;
+}
+
+/* ========================================
+   9. Footer
+======================================== */
+
+.site-footer {
+    border-top: 1px solid var(--border);
+    padding: 25px 20px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.site-footer p + p {
+    margin-top: 3px;
+}
+
+/* ========================================
+   10. Responsive design
+======================================== */
+
+@media (max-width: 600px) {
+
+    .site-header {
+        padding: 14px 18px;
+    }
+
+    .brand {
+        font-size: 14px;
+    }
+
+    .header-label {
+        font-size: 11px;
+    }
+
+    .page-container {
+        width: calc(100% - 30px);
+        margin-top: 35px;
+        margin-bottom: 45px;
+    }
+
+    .ticket-card {
+        padding: 22px 18px;
+    }
+
+    .ticket-top {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .detail-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .update-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 3px;
+    }
+
+    .update-card {
+        padding: 15px;
+    }
+
+    .support-notice {
+        padding: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}

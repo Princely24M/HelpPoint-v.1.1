@@ -1,0 +1,564 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101828">
+
+    <title>Admin Dashboard | Ticket Management System</title>
+
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <script src="/js/admin.js" defer></script>
+</head>
+
+<body>
+
+    <div class="dashboard-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+                <div class="brand-icon">T</div>
+                <div>
+                    <h2>Ticket Management</h2>
+                    <span>Administration</span>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <p class="sidebar-label">WORKSPACE</p>
+
+                <nav class="sidebar-nav">
+
+                    <a href="#overview" class="nav-link active" data-section="overview">
+                        <span class="nav-icon">&#9633;</span>
+                        Overview
+                    </a>
+
+                    <a href="#staff" class="nav-link" data-section="staff">
+                        <span class="nav-icon">&#128101;</span>
+                        Staff Management
+                    </a>
+
+                    <a href="#tickets" class="nav-link" data-section="tickets">
+                        <span class="nav-icon">&#128203;</span>
+                        Ticket Management
+                    </a>
+
+                </nav>
+            </div>
+
+            <div class="sidebar-bottom">
+
+                <div class="sidebar-user">
+                    <div class="user-avatar" id="sidebar-avatar">A</div>
+
+                    <div class="user-details">
+                        <strong id="sidebar-name">Administrator</strong>
+                        <span id="sidebar-role">Administrator</span>
+                    </div>
+                </div>
+
+                <button type="button" class="logout-button" id="logout-button">
+                    <span>&#10140;</span>
+                    Sign out
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- Main workspace -->
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <div>
+                    <p class="breadcrumb">Workspace / Administration</p>
+                    <h1 id="page-title">Overview</h1>
+                </div>
+
+                <div class="topbar-actions">
+                    <span class="admin-badge">ADMINISTRATOR</span>
+                </div>
+
+            </header>
+
+
+            <div class="content-area">
+
+                <!-- Global message -->
+                <div
+                    id="dashboard-message"
+                    class="dashboard-message"
+                    role="status"
+                    aria-live="polite">
+                </div>
+
+
+                <!-- Overview section -->
+                <section id="overview-section" class="dashboard-section">
+
+                    <div class="section-heading">
+                        <div>
+                            <h2>Welcome to your workspace</h2>
+                            <p>Manage staff accounts, access permissions and support tickets.</p>
+                        </div>
+
+                        <button
+                            type="button"
+                            class="primary-button"
+                            id="overview-add-staff">
+                            + Add staff member
+                        </button>
+                    </div>
+
+
+                    <div class="overview-grid">
+
+                        <article class="overview-card">
+                            <div class="overview-card-top">
+                                <span>Total staff</span>
+                                <span class="overview-icon">&#128101;</span>
+                            </div>
+
+                            <strong id="total-staff">0</strong>
+                            <p>Registered staff accounts</p>
+                        </article>
+
+                        <article class="overview-card">
+                            <div class="overview-card-top">
+                                <span>Active staff</span>
+                                <span class="overview-icon active-icon">&#10003;</span>
+                            </div>
+
+                            <strong id="active-staff">0</strong>
+                            <p>Currently active accounts</p>
+                        </article>
+
+                        <article class="overview-card">
+                            <div class="overview-card-top">
+                                <span>Administrators</span>
+                                <span class="overview-icon admin-icon">&#128274;</span>
+                            </div>
+
+                            <strong id="admin-count">0</strong>
+                            <p>Staff with admin privileges</p>
+                        </article>
+
+                        <article class="overview-card">
+                            <div class="overview-card-top">
+                                <span>Support staff</span>
+                                <span class="overview-icon support-icon">&#128172;</span>
+                            </div>
+
+                            <strong id="support-count">0</strong>
+                            <p>Staff handling tickets</p>
+                        </article>
+
+                    </div>
+
+
+                    <div class="panel">
+
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Recent staff accounts</h3>
+                                <p>Latest registered members of your team.</p>
+                            </div>
+
+                            <button
+                                type="button"
+                                class="text-button"
+                                id="view-all-staff">
+                                View all staff
+                            </button>
+                        </div>
+
+                        <div class="table-wrapper">
+                            <table class="data-table">
+
+                                <thead>
+                                    <tr>
+                                        <th>Staff member</th>
+                                        <th>Role</th>
+                                        <th>Status</th>
+                                        <th>Date added</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="recent-staff-body">
+                                    <tr>
+                                        <td colspan="4" class="empty-state">
+                                            Loading staff accounts...
+                                        </td>
+                                    </tr>
+                                </tbody>
+
+                            </table>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Ticket management section -->
+                <section id="tickets-section" class="dashboard-section hidden">
+
+                    <div class="section-heading">
+                        <div>
+                            <h2>Ticket Management</h2>
+                            <p>View employee support requests and inspect ticket information.</p>
+                        </div>
+
+                        <button
+                            type="button"
+                            class="secondary-button"
+                            id="admin-refresh-tickets">
+                            &#8635; Refresh tickets
+                        </button>
+                    </div>
+
+
+                    <div class="panel">
+
+                        <div class="staff-toolbar">
+
+                            <div class="search-wrapper">
+                                <span>&#128269;</span>
+
+                                <input
+                                    type="search"
+                                    id="admin-ticket-search"
+                                    placeholder="Search ticket number, title or requester..."
+                                    aria-label="Search tickets">
+                            </div>
+
+                            <select
+                                id="admin-ticket-status"
+                                aria-label="Filter tickets by status">
+
+                                <option value="">All statuses</option>
+                                <option value="Open">Open</option>
+                                <option value="In Progress">In Progress</option>
+                                <option value="Pending">Pending</option>
+                                <option value="Resolved">Resolved</option>
+                                <option value="Closed">Closed</option>
+
+                            </select>
+
+                            <select
+                                id="admin-ticket-priority"
+                                aria-label="Filter tickets by priority">
+
+                                <option value="">All priorities</option>
+                                <option value="Low">Low</option>
+                                <option value="Normal">Normal</option>
+                                <option value="High">High</option>
+                                <option value="Urgent">Urgent</option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="table-wrapper">
+
+                            <table class="data-table">
+
+                                <thead>
+                                    <tr>
+                                        <th>Ticket number</th>
+                                        <th>Subject</th>
+                                        <th>Requester</th>
+                                        <th>Priority</th>
+                                        <th>Status</th>
+                                        <th>Date created</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="admin-ticket-table-body">
+                                    <tr>
+                                        <td colspan="6" class="empty-state">
+                                            Select Ticket Management to load tickets.
+                                        </td>
+                                    </tr>
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+
+                        <div class="table-footer">
+                            <span id="admin-ticket-count">Tickets not loaded</span>
+                        </div>
+
+                    </div>
+
+
+                    <!-- Selected ticket details -->
+                    <div class="panel" id="admin-ticket-details">
+
+                        <div class="empty-state">
+                            Select a ticket to view its details.
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Staff management section -->
+                <section id="staff-section" class="dashboard-section hidden">
+
+                    <div class="section-heading">
+                        <div>
+                            <h2>Staff Management</h2>
+                            <p>Manage registered staff members and their permissions.</p>
+                        </div>
+
+                        <button
+                            type="button"
+                            class="primary-button"
+                            id="add-staff-button">
+                            + Add staff member
+                        </button>
+                    </div>
+
+
+                    <div class="panel">
+
+                        <div class="staff-toolbar">
+
+                            <div class="search-wrapper">
+                                <span>&#128269;</span>
+
+                                <input
+                                    type="search"
+                                    id="staff-search"
+                                    placeholder="Search by name or email..."
+                                    aria-label="Search staff">
+                            </div>
+
+                            <select id="role-filter" aria-label="Filter by role">
+                                <option value="">All roles</option>
+                                <option value="admin">Administrators</option>
+                                <option value="support">Support staff</option>
+                            </select>
+
+                            <select id="status-filter" aria-label="Filter by status">
+                                <option value="">All statuses</option>
+                                <option value="active">Active</option>
+                                <option value="inactive">Inactive</option>
+                            </select>
+
+                            <button
+                                type="button"
+                                class="secondary-button"
+                                id="refresh-staff">
+                                &#8635; Refresh
+                            </button>
+
+                        </div>
+
+
+                        <div class="table-wrapper">
+
+                            <table class="data-table">
+
+                                <thead>
+                                    <tr>
+                                        <th>Staff member</th>
+                                        <th>Email address</th>
+                                        <th>Role</th>
+                                        <th>Account status</th>
+                                        <th>Date added</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="staff-table-body">
+                                    <tr>
+                                        <td colspan="6" class="empty-state">
+                                            Loading staff accounts...
+                                        </td>
+                                    </tr>
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                        <div class="table-footer">
+                            <span id="staff-count-label">Loading staff...</span>
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <!-- Add staff modal -->
+    <div class="modal-overlay hidden" id="staff-modal">
+
+        <div class="modal-card">
+
+            <div class="modal-heading">
+                <div>
+                    <p class="eyebrow">STAFF ADMINISTRATION</p>
+                    <h2>Add staff member</h2>
+                    <p>Register an employee's Microsoft identity.</p>
+                </div>
+
+                <button
+                    type="button"
+                    class="modal-close"
+                    id="close-staff-modal"
+                    aria-label="Close modal">
+                    &times;
+                </button>
+            </div>
+
+
+            <form id="staff-form">
+
+                <div class="form-group">
+                    <label for="staff-full-name">Full name</label>
+
+                    <input
+                        type="text"
+                        id="staff-full-name"
+                        name="fullName"
+                        minlength="2"
+                        maxlength="150"
+                        placeholder="Enter full name"
+                        required>
+                </div>
+
+
+                <div class="form-group">
+                    <label for="staff-email">Work email address</label>
+
+                    <input
+                        type="email"
+                        id="staff-email"
+                        name="email"
+                        placeholder="employee@company.com"
+                        required>
+                </div>
+
+
+                <div class="form-group">
+                    <label for="staff-tenant-id">Microsoft Tenant ID</label>
+
+                    <input
+                        type="text"
+                        id="staff-tenant-id"
+                        name="tenantId"
+                        placeholder="Microsoft Entra Tenant UUID"
+                        required>
+                </div>
+
+
+                <div class="form-group">
+                    <label for="staff-microsoft-id">Microsoft User ID</label>
+
+                    <input
+                        type="text"
+                        id="staff-microsoft-id"
+                        name="microsoftUserId"
+                        placeholder="Microsoft Entra User UUID"
+                        required>
+                </div>
+
+
+                <div class="form-group">
+                    <label for="staff-role">Staff role</label>
+
+                    <select id="staff-role" name="role" required>
+                        <option value="support">Support staff</option>
+                        <option value="admin">Administrator</option>
+                    </select>
+                </div>
+
+
+                <div class="form-note">
+                    Microsoft Tenant ID and User ID must match the employee's
+                    Microsoft Entra account. An email address alone is not
+                    sufficient to register a staff member.
+                </div>
+
+
+                <div class="modal-actions">
+
+                    <button
+                        type="button"
+                        class="secondary-button"
+                        id="cancel-staff">
+                        Cancel
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="primary-button"
+                        id="save-staff-button">
+                        Register staff
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- Confirmation modal -->
+    <div class="modal-overlay hidden" id="confirmation-modal">
+
+        <div class="modal-card confirmation-card">
+
+            <div class="confirmation-icon">&#9888;</div>
+
+            <h2 id="confirmation-title">Confirm action</h2>
+
+            <p id="confirmation-message">
+                Are you sure you want to continue?
+            </p>
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="secondary-button"
+                    id="cancel-confirmation">
+                    Cancel
+                </button>
+
+                <button
+                    type="button"
+                    class="primary-button"
+                    id="confirm-action">
+                    Confirm
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
