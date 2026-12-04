@@ -60,6 +60,10 @@ app.use(
     })
 );
 
+app.get("/", (req, res) => {
+    res.sendFile(path.join(publicDirectory, "login.html"));
+});
+
 // Health check
 app.get("/api/health", (req, res) => {
     res.json({
