@@ -1,4 +1,6 @@
 
+"use strict";
+
 const express = require("express");
 const crypto = require("crypto");
 
@@ -40,6 +42,13 @@ function createAuthRouter({
     // Start Microsoft sign-in
     router.get("/login", async (req, res) => {
         try {
+            // Temporary diagnostic: verify the redirect URI used by Render.
+            // This does not expose credentials or authentication tokens.
+            console.log(
+                "Microsoft OAuth redirect URI:",
+                callbackUri || "MISSING"
+            );
+
             const state = crypto.randomBytes(32).toString("hex");
 
             req.session.oauthState = state;
@@ -112,7 +121,7 @@ function createAuthRouter({
                 });
             }
 
-            // TEMPORARY: Diagnostic logging for Microsoft account registration.
+            // Diagnostic logging for Microsoft account registration.
             // Only identity claims are logged. Never log access tokens or ID tokens.
             if (env.NODE_ENV !== "production") {
                 console.log("Microsoft identity diagnostic:", {
