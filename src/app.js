@@ -1,4 +1,6 @@
 
+"use strict";
+
 require("dotenv").config();
 
 const express = require("express");
@@ -20,6 +22,12 @@ const { getBackgroundAccessToken } = require("./services/tokenService");
 // Initialize Express
 const app = express();
 
+// Trust Render's reverse proxy in production.
+// Required for secure HTTPS session cookies.
+if (process.env.NODE_ENV === "production") {
+    app.set("trust proxy", 1);
+}
+
 // Resolve frontend directory
 const publicDirectory = path.join(__dirname, "../public");
 
@@ -36,7 +44,7 @@ app.use(
         saveUninitialized: false,
         cookie: {
             httpOnly: true,
-            secure: false,
+            secure: process.env.NODE_ENV === "production",
             sameSite: "lax",
             maxAge: 60 * 60 * 1000
         }
@@ -60,6 +68,11 @@ app.use(
     })
 );
 
+// Homepage
+app.get("/", (req, res) => {
+    res.sendFile(path.join(publicDirectory, "login.html"));
+});
+
 // Health check
 app.get("/api/health", (req, res) => {
     res.json({
@@ -79,7 +92,7 @@ app.use("/api/emails", emailRoutes);
 app.use("/api/staff", staffRoutes);
 app.use("/api/tickets", ticketRoutes);
 
-// Background authentication test routes
+// Background authentication routes
 app.use("/api/background-auth", backgroundAuthRoutes);
 
 // Public ticket tracking API
@@ -215,6 +228,5 @@ app.use((req, res) => {
     });
 });
 
-// Export the Express application.
-// The HTTP server will be started separately in server.js.
+// Export Express application
 module.exports = app;
