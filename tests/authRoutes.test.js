@@ -345,9 +345,11 @@ test("Active registered staff receive a regenerated and persisted session", asyn
 
         assert.equal(response.status, 302);
 
+        // The callback redirects to login.html.
+        // login.js then determines which dashboard the staff member can access.
         assert.equal(
             response.headers.get("location"),
-            "/api/profile"
+            "/login.html"
         );
 
         const callbackCookie = response.headers.get("set-cookie");

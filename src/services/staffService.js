@@ -166,41 +166,36 @@ function createStaffService(pool) {
         try {
             await connection.beginTransaction();
 
-            // Lock staff records before administrator changes.
-            await connection.execute(
-                `SELECT id
+            // Lock and retrieve staff records in a consistent order.
+            // These locking reads provide the current committed row values.
+            const [staffRows] = await connection.execute(
+                `SELECT id, role, is_active
                  FROM staff_users
                  ORDER BY id
                  FOR UPDATE`
             );
 
-            const [rows] = await connection.execute(
-                `SELECT id, role, is_active
-                 FROM staff_users
-                 WHERE id = ?
-                 FOR UPDATE`,
-                [staffId]
+            const target = staffRows.find(
+                staff => Number(staff.id) === staffId
             );
 
-            if (rows.length === 0) {
+            if (!target) {
                 throw new Error("Staff member not found.");
             }
 
-            const target = rows[0];
-
             if (
                 target.role === "admin" &&
-                target.is_active &&
+                Number(target.is_active) === 1 &&
                 newRole !== "admin"
             ) {
-                const [adminRows] = await connection.execute(
-                    `SELECT COUNT(*) AS total
-                     FROM staff_users
-                     WHERE role = 'admin'
-                       AND is_active = 1`
+                // Count administrators from the locked records.
+                const activeAdmins = staffRows.filter(
+                    staff =>
+                        staff.role === "admin" &&
+                        Number(staff.is_active) === 1
                 );
 
-                if (Number(adminRows[0].total) <= 1) {
+                if (activeAdmins.length <= 1) {
                     throw new Error(
                         "The last active administrator cannot be demoted."
                     );
@@ -259,41 +254,35 @@ function createStaffService(pool) {
         try {
             await connection.beginTransaction();
 
-            // Lock staff records before administrator changes.
-            await connection.execute(
-                `SELECT id
+            // Lock and retrieve staff records in a consistent order.
+            const [staffRows] = await connection.execute(
+                `SELECT id, role, is_active
                  FROM staff_users
                  ORDER BY id
                  FOR UPDATE`
             );
 
-            const [rows] = await connection.execute(
-                `SELECT id, role, is_active
-                 FROM staff_users
-                 WHERE id = ?
-                 FOR UPDATE`,
-                [staffId]
+            const target = staffRows.find(
+                staff => Number(staff.id) === staffId
             );
 
-            if (rows.length === 0) {
+            if (!target) {
                 throw new Error("Staff member not found.");
             }
 
-            const target = rows[0];
-
             if (
                 target.role === "admin" &&
-                target.is_active &&
+                Number(target.is_active) === 1 &&
                 !isActive
             ) {
-                const [adminRows] = await connection.execute(
-                    `SELECT COUNT(*) AS total
-                     FROM staff_users
-                     WHERE role = 'admin'
-                       AND is_active = 1`
+                // Count administrators from the locked records.
+                const activeAdmins = staffRows.filter(
+                    staff =>
+                        staff.role === "admin" &&
+                        Number(staff.is_active) === 1
                 );
 
-                if (Number(adminRows[0].total) <= 1) {
+                if (activeAdmins.length <= 1) {
                     throw new Error(
                         "The last active administrator cannot be deactivated."
                     );

@@ -2,18 +2,64 @@
 require("dotenv").config();
 
 const mysql = require("mysql2/promise");
+const fs = require("fs");
 
 const TEST_DATABASE_NAME = "ticket_management_system_test";
 
+// Configure SSL for TiDB Cloud.
+const sslEnabled = process.env.DB_SSL === "true";
+
+let ssl;
+
+if (sslEnabled) {
+    let ca;
+
+    if (process.env.DB_SSL_CA_BASE64) {
+        ca = Buffer.from(
+            process.env.DB_SSL_CA_BASE64,
+            "base64"
+        ).toString("utf8");
+    } else if (process.env.DB_SSL_CA_PATH) {
+        ca = fs.readFileSync(
+            process.env.DB_SSL_CA_PATH,
+            "utf8"
+        );
+    }
+
+    ssl = {
+        minVersion: "TLSv1.2",
+        rejectUnauthorized: true,
+        ...(ca ? { ca } : {})
+    };
+}
 
 async function setupTestDatabase() {
     let connection;
 
     try {
+        // Safety checks.
+        if (!process.env.DB_NAME) {
+            throw new Error("DB_NAME is not configured.");
+        }
+
         if (process.env.DB_NAME === TEST_DATABASE_NAME) {
             throw new Error(
                 "Safety check failed: test database matches the application database."
             );
+        }
+
+        if (!process.env.DB_HOST || !process.env.DB_USER) {
+            throw new Error(
+                "Database host and username must be configured."
+            );
+        }
+
+        if (!process.env.DB_PASSWORD) {
+            throw new Error("DB_PASSWORD is not configured.");
+        }
+
+        if (!process.env.DB_PORT && !process.env.DB_HOST) {
+            throw new Error("Database connection settings are incomplete.");
         }
 
         connection = await mysql.createConnection({
@@ -21,7 +67,9 @@ async function setupTestDatabase() {
             port: Number(process.env.DB_PORT || 3306),
             user: process.env.DB_USER,
             password: process.env.DB_PASSWORD,
-            database: TEST_DATABASE_NAME
+            database: TEST_DATABASE_NAME,
+
+            ...(ssl ? { ssl } : {})
         });
 
         console.log(`Connected to ${TEST_DATABASE_NAME}`);
@@ -201,7 +249,11 @@ async function setupTestDatabase() {
         console.log("\nTest database setup completed successfully.");
 
     } catch (error) {
-        console.error("Test database setup failed:", error.message);
+        console.error(
+            "Test database setup failed:",
+            error.message
+        );
+
         process.exitCode = 1;
 
     } finally {
@@ -210,6 +262,5 @@ async function setupTestDatabase() {
         }
     }
 }
-
 
 setupTestDatabase();

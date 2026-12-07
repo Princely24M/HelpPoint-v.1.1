@@ -102,17 +102,18 @@ function createTicketService(pool) {
             : "";
 
 
+        // Validate pagination values before using them in SQL.
         const requestedLimit = Number(filters.limit);
         const requestedOffset = Number(filters.offset);
 
         const limit =
-            Number.isInteger(requestedLimit) &&
+            Number.isSafeInteger(requestedLimit) &&
             requestedLimit >= 1
                 ? Math.min(requestedLimit, 100)
                 : 50;
 
         const offset =
-            Number.isInteger(requestedOffset) &&
+            Number.isSafeInteger(requestedOffset) &&
             requestedOffset >= 0
                 ? requestedOffset
                 : 0;
@@ -126,6 +127,7 @@ function createTicketService(pool) {
         );
 
 
+        // Use validated integers directly for TiDB LIMIT/OFFSET compatibility.
         const [rows] = await pool.execute(
             `SELECT
                 t.id,
@@ -146,8 +148,8 @@ function createTicketService(pool) {
                 ON assigned.id = t.assigned_staff_id
              ${whereClause}
              ORDER BY t.created_at DESC, t.id DESC
-             LIMIT ? OFFSET ?`,
-            [...params, limit, offset]
+             LIMIT ${limit} OFFSET ${offset}`,
+            params
         );
 
 
